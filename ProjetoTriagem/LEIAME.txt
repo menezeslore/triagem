@@ -1,0 +1,59 @@
+PROJETO DE ESTRUTURA DE DADOS - SELECTION SORT x HEAP SORT
+Problema: triagem de pronto-socorro
+=====================================================================
+
+O QUE O PROGRAMA FAZ
+Cada registro de entrada e um paciente com nivel de gravidade (Protocolo de
+Manchester: 1 Vermelho, 2 Laranja, 3 Amarelo, 4 Verde, 5 Azul) e hora de chegada
+aleatorios. Selection Sort e Heap Sort montam a ordem de atendimento (mais grave
+primeiro; em empate de gravidade, quem chegou antes) e o programa mede, em
+segundos, quanto tempo cada algoritmo leva para cada tamanho de fila. Ao final
+confere que os dois algoritmos produziram exatamente a mesma fila.
+
+COMO RODAR (Code::Blocks)
+1. Abra ProjetoTriagem.cbp no Code::Blocks.
+2. Deixe o alvo de compilacao em "Release" (otimizado, -O2) para medir tempo.
+3. Build and run (F9). O programa faz tudo de uma vez:
+   - cria dados/ e gera os arquivos que faltarem (100k, 200k, 400k, 600k, 800k,
+     900k e 1M pacientes);
+   - ordena cada arquivo com os dois algoritmos, repetindo a medicao 3 vezes;
+   - grava os resultados em resultados/;
+   - chama plotar_graficos.py para gerar os graficos em resultados/graficos/.
+O numero de repeticoes vem do argumento do programa (Project > Set programs'
+arguments, padrao 3). Pelo terminal: ProjetoTriagem.exe 5
+
+ATENCAO AO TEMPO: o Selection Sort e O(n^2). Com 1 milhao de pacientes ele faz
+cerca de 500 bilhoes de comparacoes. Numa maquina comum o experimento completo
+com 3 repeticoes leva por volta de 1 hora ou mais; o Heap Sort termina cada
+tamanho em fracoes de segundo. Os resultados sao gravados a cada tamanho, entao
+se o programa for interrompido o que ja foi medido fica salvo. Para retomar de
+onde parou, rode com os argumentos "3 continuar" (ProjetoTriagem.exe 3 continuar):
+os tamanhos ja presentes em resultados.csv sao pulados.
+
+GRAFICOS
+Precisam de Python com matplotlib (pip install matplotlib). Se o Python nao
+estiver instalado o programa avisa e os dados continuam salvos; depois basta
+rodar: python plotar_graficos.py
+
+ESTRUTURA
+ProjetoTriagem.cbp       projeto do Code::Blocks
+main.c                   automacao: gera dados, cronometra, grava resultados
+selection_sort.c/.h      algoritmo Selection Sort
+heap_sort.c/.h           algoritmo Heap Sort
+paciente.c/.h            registro do paciente, leitura dos arquivos, conferencias
+gerador.c/.h             geracao dos dados aleatorios de entrada
+plotar_graficos.py       graficos a partir de resultados/resultados.csv
+dados/                   arquivos de entrada pacientes_<quantidade>.txt
+                         (1a linha = quantidade; depois id;gravidade;HH:MM:SS)
+resultados/
+  resultados.csv         algoritmo, quantidade, tempo medio (s), desvio padrao (s)
+  selection_sort.txt     quantidade tempo desvio (pronto para graficos)
+  heap_sort.txt          quantidade tempo desvio
+  tempos_detalhados.csv  tempo de cada repeticao individual
+  resumo.txt             tabela final comparando os dois algoritmos
+  ordem_atendimento/     os 100 primeiros pacientes da fila de cada tamanho
+  graficos/              PNGs dos graficos
+
+Para gerar dados novos, apague os arquivos de dados/ antes de rodar.
+Os resultados incluidos na pasta foram medidos num Linux (gcc -O2); ao rodar na
+sua maquina eles serao substituidos pelos seus.

@@ -1,0 +1,40 @@
+# depslib dependency file v1.0
+1796080913 source:c:\users\marco\downloads\projetotriagem (1)\projetotriagem\gerador.c
+	<stdio.h>
+	<stdint.h>
+	"gerador.h"
+
+1796080913 c:\users\marco\downloads\projetotriagem (1)\projetotriagem\gerador.h
+
+1796080913 source:c:\users\marco\downloads\projetotriagem (1)\projetotriagem\heap_sort.c
+	"heap_sort.h"
+
+1796080913 c:\users\marco\downloads\projetotriagem (1)\projetotriagem\heap_sort.h
+	"paciente.h"
+
+1796080913 c:\users\marco\downloads\projetotriagem (1)\projetotriagem\paciente.h
+
+1796080913 source:c:\users\marco\downloads\projetotriagem (1)\projetotriagem\paciente.c
+	<stdio.h>
+	<stdlib.h>
+	"paciente.h"
+
+1796080913 source:c:\users\marco\downloads\projetotriagem (1)\projetotriagem\selection_sort.c
+	"selection_sort.h"
+
+1796080913 c:\users\marco\downloads\projetotriagem (1)\projetotriagem\selection_sort.h
+	"paciente.h"
+
+1796083307 source:c:\users\marco\downloads\projetotriagem (1)\projetotriagem\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<math.h>
+	<time.h>
+	<sys/stat.h>
+	<direct.h>
+	"paciente.h"
+	"selection_sort.h"
+	"heap_sort.h"
+	"gerador.h"
+
